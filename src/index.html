@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NYC TC108 – Primary Section (Pages 3–4)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1>Tax Commission Application for Correction – TC108</h1>
+        <p class="subtitle">Primary Fillable Section (Pages 3–4 replica)</p>
+    </header>
+
+    <main>
+        <!-- Actions -->
+        <section class="actions" aria-label="Form actions">
+            <button type="button" id="saveJson" class="btn">Save JSON</button>
+            <button type="button" id="importJson" class="btn btn-secondary">Import JSON</button>
+            <input type="file" id="importFile" accept="application/json" hidden>
+        </section>
+
+        <!-- Note: Field set below is based on public TC108 pages 3–4 common fields
+             such as Property information, Representative/Owner contact, Requested relief,
+             Income/Expense statement, and Certification. Labels use semantic HTML.
+        -->
+
+        <form id="tc108-form" novalidate aria-describedby="form-help">
+            <p id="form-help" class="sr-only">Required fields are marked and validated. Use Save JSON to download data; Import JSON to load saved data.</p>
+            <!-- Property Information -->
+            <section class="card" aria-labelledby="property-info-title">
+                <h2 id="property-info-title">Property Information</h2>
+                <div class="section-content grid grid-12">
+                    <div class="grid-col span-3">
+                        <label for="bbl-borough">Borough</label>
+                        <select id="bbl-borough" name="bbl.borough" required>
+                            <option value="">Select</option>
+                            <option>Manhattan</option>
+                            <option>Bronx</option>
+                            <option>Brooklyn</option>
+                            <option>Queens</option>
+                            <option>Staten Island</option>
+                        </select>
+                    </div>
+                    <div class="grid-col span-3">
+                        <label for="bbl-block">Block</label>
+                        <input id="bbl-block" name="bbl.block" inputmode="numeric" pattern="[0-9]*" required>
+                    </div>
+                    <div class="grid-col span-3">
+                        <label for="bbl-lot">Lot</label>
+                        <input id="bbl-lot" name="bbl.lot" inputmode="numeric" pattern="[0-9]*" required>
+                    </div>
+                    <div class="grid-col span-3">
+                        <label for="bbl-condo">Condo (if applicable)</label>
+                        <input id="bbl-condo" name="bbl.condo" inputmode="numeric" pattern="[0-9]*">
+                    </div>
+
+                    <div class="grid-col span-6">
+                        <label for="property-address">Property Address</label>
+                        <input id="property-address" name="property.address" autocomplete="street-address" required>
+                    </div>
+                    <div class="grid-col span-3">
+                        <label for="property-zip">ZIP Code</label>
+                        <input id="property-zip" name="property.zip" inputmode="numeric" pattern="\d{5}" placeholder="12345" required>
+                    </div>
+                    <div class="grid-col span-3">
+                        <label for="property-taxclass">Tax Class</label>
+                        <select id="property-taxclass" name="property.taxClass" required>
+                            <option value="">Select</option>
+                            <option value="1">Class 1</option>
+                            <option value="2">Class 2</option>
+                            <option value="3">Class 3</option>
+                            <option value="4">Class 4</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Applicant / Representative Information -->
+            <section class="card" aria-labelledby="rep-info-title">
+                <h2 id="rep-info-title">Applicant / Representative Information</h2>
+                <fieldset class="fieldset">
+                    <legend>Applicant is</legend>
+                    <div class="choice-row">
+                        <label><input type="radio" name="applicant.type" value="owner" required> Owner</label>
+                        <label><input type="radio" name="applicant.type" value="representative" required> Representative</label>
+                    </div>
+                </fieldset>
+
+                <div class="section-content grid grid-12">
+                    <div class="grid-col span-6">
+                        <label for="applicant-name">Name</label>
+                        <input id="applicant-name" name="applicant.name" autocomplete="name" required>
+                    </div>
+                    <div class="grid-col span-6">
+                        <label for="applicant-firm">Firm (if any)</label>
+                        <input id="applicant-firm" name="applicant.firm" autocomplete="organization">
+                    </div>
+
+                    <div class="grid-col span-6">
+                        <label for="applicant-email">Email</label>
+                        <input id="applicant-email" type="email" name="applicant.email" autocomplete="email" required>
+                    </div>
+                    <div class="grid-col span-3">
+                        <label for="applicant-phone">Phone</label>
+                        <input id="applicant-phone" name="applicant.phone" autocomplete="tel" placeholder="(555) 555-5555">
+                    </div>
+                    <div class="grid-col span-3">
+                        <label for="applicant-fax">Fax</label>
+                        <input id="applicant-fax" name="applicant.fax">
+                    </div>
+
+                    <div class="grid-col span-9">
+                        <label for="applicant-address">Mailing Address</label>
+                        <input id="applicant-address" name="applicant.address" autocomplete="street-address" required>
+                    </div>
+                    <div class="grid-col span-3">
+                        <label for="applicant-zip">ZIP Code</label>
+                        <input id="applicant-zip" name="applicant.zip" inputmode="numeric" pattern="\d{5}" placeholder="12345" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Requested Relief -->
+            <section class="card" aria-labelledby="relief-title">
+                <h2 id="relief-title">Requested Relief</h2>
+                <div class="section-content grid grid-12">
+                    <div class="grid-col span-6">
+                        <label for="assessed-current">Current Assessed Value ($)</label>
+                        <input id="assessed-current" name="relief.assessedCurrent" inputmode="decimal" placeholder="0.00">
+                    </div>
+                    <div class="grid-col span-6">
+                        <label for="assessed-requested">Requested Assessed Value ($)</label>
+                        <input id="assessed-requested" name="relief.assessedRequested" inputmode="decimal" placeholder="0.00">
+                    </div>
+                    <div class="grid-col span-12">
+                        <label for="relief-reason">Reason/Explanation</label>
+                        <textarea id="relief-reason" name="relief.reason" rows="3"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Income and Expense (summary) -->
+            <section class="card" aria-labelledby="income-title">
+                <h2 id="income-title">Income and Expense (Summary)</h2>
+                <div class="section-content grid grid-12">
+                    <div class="grid-col span-4">
+                        <label for="income-gross">Gross Income ($)</label>
+                        <input id="income-gross" name="income.gross" inputmode="decimal" placeholder="0.00">
+                    </div>
+                    <div class="grid-col span-4">
+                        <label for="expense-total">Total Expenses ($)</label>
+                        <input id="expense-total" name="expense.total" inputmode="decimal" placeholder="0.00">
+                    </div>
+                    <div class="grid-col span-4">
+                        <label for="income-period-end">Period End Date</label>
+                        <input id="income-period-end" type="date" name="income.periodEnd">
+                    </div>
+                </div>
+                <div class="choice-row">
+                    <label><input type="checkbox" name="income.attachmentsSent" value="yes"> Detailed statements attached or previously filed</label>
+                </div>
+            </section>
+
+            <!-- Hearing Preferences -->
+            <section class="card" aria-labelledby="hearing-title">
+                <h2 id="hearing-title">Hearing Preferences</h2>
+                <div class="grid grid-12">
+                    <div class="grid-col span-6">
+                        <label for="hearing-contact">Hearing Contact</label>
+                        <input id="hearing-contact" name="hearing.contact">
+                    </div>
+                    <div class="grid-col span-6">
+                        <label for="hearing-email">Hearing Contact Email</label>
+                        <input id="hearing-email" type="email" name="hearing.email">
+                    </div>
+                </div>
+                <fieldset class="fieldset section-content">
+                    <legend>Preferred Hearing Type</legend>
+                    <div class="choice-row">
+                        <label><input type="radio" name="hearing.type" value="in-person"> In-person</label>
+                        <label><input type="radio" name="hearing.type" value="virtual"> Virtual</label>
+                        <label><input type="radio" name="hearing.type" value="no-preference"> No preference</label>
+                    </div>
+                </fieldset>
+            </section>
+
+            <!-- Certification -->
+            <section class="card" aria-labelledby="cert-title">
+                <h2 id="cert-title">Certification</h2>
+                <div class="section-content grid grid-12">
+                    <div class="grid-col span-6">
+                        <label for="cert-name">Name of Owner/Representative</label>
+                        <input id="cert-name" name="cert.name" required>
+                    </div>
+                    <div class="grid-col span-3">
+                        <label for="cert-title-role">Title/Role</label>
+                        <input id="cert-title-role" name="cert.role">
+                    </div>
+                    <div class="grid-col span-3">
+                        <label for="cert-date">Date</label>
+                        <input id="cert-date" type="date" name="cert.date" required>
+                    </div>
+                    <div class="grid-col span-12">
+                        <label for="cert-signature">Signature (type full name)</label>
+                        <input id="cert-signature" name="cert.signature" autocomplete="off" required>
+                    </div>
+                    <div class="grid-col span-12">
+                        <div class="choice-row">
+                            <label><input type="checkbox" name="cert.affirmation" value="true" required> I affirm that the statements made in this application are true and correct.</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="submit-row">
+                <button type="submit" class="btn btn-primary">Validate</button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="page-footer" role="contentinfo">
+        <p>Unofficial web replica of NYC TC108 primary section for data entry and export/import.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+

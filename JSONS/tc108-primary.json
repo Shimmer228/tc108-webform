@@ -1,0 +1,46 @@
+{
+  "bbl": {
+    "borough": "Manhattan",
+    "block": "1050",
+    "lot": "12",
+    "condo": "3A"
+  },
+  "property": {
+    "address": "123 Broadway Ave",
+    "zip": "10007",
+    "taxClass": "2B"
+  },
+  "applicant": {
+    "name": "Jane Doe",
+    "firm": "Doe & Associates",
+    "email": "jane.doe@example.com",
+    "phone": "212-555-1234",
+    "fax": "212-555-5678",
+    "address": "456 7th Avenue, Suite 890",
+    "zip": "10018"
+  },
+  "relief": {
+    "assessedCurrent": "750000",
+    "assessedRequested": "500000",
+    "reason": "Property income reduction due to long-term vacancy"
+  },
+  "income": {
+    "gross": "325000",
+    "periodEnd": "2024-12-31",
+    "attachmentsSent": true
+  },
+  "expense": {
+    "total": "120000"
+  },
+  "hearing": {
+    "contact": "Mark Smith",
+    "email": "mark.smith@example.com"
+  },
+  "cert": {
+    "name": "Jane Doe",
+    "role": "Owner Representative",
+    "date": "2025-09-29",
+    "signature": "Jane Doe",
+    "affirmation": true
+  }
+}
